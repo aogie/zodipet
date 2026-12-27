@@ -2,6 +2,7 @@
 name = "zodipet"
 version = "0.2.11"
 edition = "2021"
+license = "MIT"
 rust-version = "1.96"
 resolver = "3"
 
