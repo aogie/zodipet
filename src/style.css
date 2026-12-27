@@ -1,0 +1,40 @@
+@import "@fontsource/baloo-2/600.css";
+@import "@fontsource/baloo-2/700.css";
+:root{color-scheme:light dark;--bg:light-dark(#ffc93c,#430b1c);--ink:light-dark(#3a0d16,#ffe7ad);--red:light-dark(#c9142b,#ff5a5f);--on:light-dark(#fff,#350714);--card:light-dark(#fff8e4,#2b0611)}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;background:transparent;overflow:hidden;user-select:none;-webkit-user-select:none;cursor:default}
+button{font-family:"Baloo 2",system-ui,sans-serif}
+#fx,#bed{position:fixed;left:0;top:0;pointer-events:none;will-change:transform}
+#fx{z-index:9}
+#bed{z-index:8}
+#bed[hidden]{display:none}
+.grab,.grab *{cursor:grab!important}
+.hold,.hold *{cursor:grabbing!important}
+#menu{position:fixed;width:max-content;z-index:10;background:var(--card);border:3px solid #5f4535;border-radius:20px;padding:6px;display:grid;gap:2px}
+#menu[hidden],#care[hidden]{display:none}
+#care{display:grid;gap:2px;border-top:2px solid var(--bg);padding-top:4px;margin-top:2px}
+#menu button{border:0;background:none;color:var(--ink);font-size:18px;font-weight:600;min-height:44px;padding:0 18px;border-radius:14px;text-align:left;cursor:pointer}
+#menu button:hover,#menu button:focus-visible{background:var(--bg)}
+#menu button[aria-checked=true]{background:var(--red);color:var(--on)}
+#games{display:grid;grid-template-columns:repeat(3,auto);gap:2px;border-top:2px solid var(--bg);padding-top:4px;margin-top:2px}
+#menu #games button{line-height:1.2}
+#menu #games button:disabled{opacity:.6;background:none;cursor:default}
+#games small{display:block;font-size:14px}
+#picker{position:fixed;z-index:11;left:50%;top:50%;transform:translate(-50%,-50%);max-width:calc(100vw - 16px);background:var(--card);color:var(--ink);border:3px solid #5f4535;border-radius:28px;padding:14px 18px 16px;display:grid;gap:10px;justify-items:center}
+#picker[hidden]{display:none}
+.picking #fx,.picking #bed{visibility:hidden}
+#picker h1{font:700 28px/1.2 "Baloo 2",system-ui,sans-serif;margin:0}
+#animals{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+#animals button{border:3px solid transparent;background:none;color:var(--ink);border-radius:20px;padding:4px 8px 6px;cursor:pointer;font-size:18px;font-weight:600;line-height:1.3}
+#animals canvas{display:block;margin:auto;height:min(118px,15.5vh);aspect-ratio:132/118}
+#animals b{font-weight:700;margin-right:6px}
+#animals button.aim,#animals button:focus-visible{background:var(--bg)}
+#animals button[aria-pressed=true]{border-color:var(--red)}
+#startup{display:flex;align-items:center;gap:10px;min-height:44px;padding:0 12px;border-radius:14px;font:600 18px/1.3 "Baloo 2",system-ui,sans-serif;cursor:pointer}
+#startup:hover{background:var(--bg)}
+#startup input{appearance:none;flex:none;width:46px;height:26px;margin:0;border:3px solid var(--ink);border-radius:13px;background:var(--bg);cursor:pointer;transition:background .15s}
+#startup input::before{content:"";display:block;width:14px;height:14px;margin:3px;border-radius:50%;background:var(--ink);transition:transform .15s}
+#startup input:checked{background:var(--red)}
+#startup input:checked::before{transform:translateX(20px);background:var(--on)}
+#startup input:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+#keep{border:0;background:var(--red);color:var(--on);font-size:18px;font-weight:700;min-height:44px;padding:0 24px;border-radius:22px;cursor:pointer}

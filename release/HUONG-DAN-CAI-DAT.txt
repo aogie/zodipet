@@ -1,0 +1,38 @@
+ZODIPET 0.2.11 - HƯỚNG DẪN CÀI ĐẶT
+
+ĐANG DÙNG BẢN CŨ TÊN "goat_cursor" HOẶC "Dê con trỏ"?
+Chọn Thoát ở biểu tượng dê và gỡ bản đó trước khi cài ZodiPet.
+
+WINDOWS 10 / 11 (64-bit)
+1. Mở tệp có đuôi .exe.
+2. Nếu hiện "Windows đã bảo vệ PC của bạn": bấm "Thông tin thêm", rồi "Vẫn chạy".
+3. Bấm Tiếp theo cho đến khi xong. Không cần quyền quản trị.
+   Máy chưa có WebView2 thì trình cài đặt sẽ tự tải, cần có mạng.
+4. Biểu tượng ZodiPet nằm ở khay hệ thống, góc phải thanh taskbar
+   (bấm mũi tên ^ nếu không thấy).
+Gỡ cài đặt: Cài đặt > Ứng dụng > ZodiPet > Gỡ cài đặt.
+
+MACOS 13 TRỞ LÊN (chip Apple và Intel)
+1. Mở tệp có đuôi .dmg, kéo "ZodiPet" vào thư mục Applications.
+2. Mở "ZodiPet" trong Applications. macOS sẽ báo chưa xác minh được, bấm Xong.
+3. Vào Cài đặt hệ thống > Quyền riêng tư & Bảo mật, kéo xuống dưới,
+   bấm "Vẫn mở" cạnh tên ZodiPet. Chỉ cần làm một lần.
+4. Biểu tượng ZodiPet nằm trên thanh menu, góc phải phía trên.
+Gỡ cài đặt: bỏ tick "Khởi động cùng máy", chọn Thoát ở biểu tượng ZodiPet, rồi kéo app vào Thùng rác.
+
+CÁCH CHƠI
+- Lần mở đầu tiên: bật hoặc tắt "Khởi động cùng máy" rồi chọn con giáp của bạn.
+  Muốn đổi thì chọn "Đổi con giáp".
+- Bấm biểu tượng ZodiPet: đổi kiểu, con giáp, cảm xúc, cỡ, ẩn con vật, thoát.
+- ZodiPet tự mở khi bật máy. Không muốn thì bấm biểu tượng ZodiPet và bỏ dấu tick
+  ở "Khởi động cùng máy".
+- Option + G (Mac) hoặc Alt + G (Windows): chuyển nhanh giữa ba kiểu.
+- Kiểu "Nuôi": con vật có nhà riêng ở góc phải dưới. Bấm, giữ, nhấc, ném con vật;
+  bấm chuột phải để cho ăn, chơi bóng, chơi trò riêng của từng con,
+  hoặc bấm "Chọn trò" để xem tất cả các trò.
+  Dùng trackpad thì chạm hai ngón lên con vật; trên Mac có thể giữ Control rồi bấm.
+- Đang ở kiểu "thay con trỏ" mà muốn lấy lại con trỏ thường: nhấn phím tắt trên
+  hoặc chọn Thoát.
+
+App chưa có chữ ký trả phí nên hai hệ điều hành sẽ cảnh báo ở lần mở đầu.
+App không đọc nội dung màn hình và không gửi dữ liệu ra mạng.
