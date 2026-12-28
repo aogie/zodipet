@@ -10,7 +10,8 @@ const cv=$('fx'),bed=$('bed');let c=cv.getContext('2d');const main=c,ground=bed.
 const left=()=>work?work.l:0,right=()=>work?work.r:W,bottom=()=>work?work.b:H,floor=()=>bottom()-3;
 const rect=id=>rects.get(id);
 const lite=(()=>{const g=document.createElement('canvas').getContext('webgl');if(!g)return true;const e=g.getExtension('WEBGL_debug_renderer_info'),n=e?g.getParameter(e.UNMASKED_RENDERER_WEBGL):'';g.getExtension('WEBGL_lose_context')?.loseContext();return /swiftshader|basic render|llvmpipe|software/i.test(n)})();
-const fit=()=>{D=lite?1:Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;VW=VH=0};
+const weak=lite&&(navigator.hardwareConcurrency||4)<8;
+const fit=()=>{D=Math.min(devicePixelRatio||1,lite?1.5:2);W=innerWidth;H=innerHeight;VW=VH=0};
 const place=(k,x,y)=>c.setTransform(D*k,0,0,D*k,(x-OX)*D,(y-OY)*D);
 addEventListener('resize',fit);fit();
 
@@ -904,8 +905,8 @@ function drawBed(){
  const lit=night(),key=st.home?[st.animal,st.size,D,den(),floor(),lit].join():'';
  if(key===bedKey)return;
  bedKey=key;bed.hidden=!key;if(!key)return;
- const s=scale(),w=Math.ceil(136*s),h=Math.ceil((HOME_TOP+10)*s),x=Math.floor(den()-68*s),y=Math.floor(floor()-HOME_TOP*s),keep=[OX,OY];
- bed.width=Math.round(w*D);bed.height=Math.round(h*D);bed.style.width=w+'px';bed.style.height=h+'px';bed.style.transform=`translate(${x}px,${y}px)`;
+ const s=scale(),px=devicePixelRatio||1,snap=v=>Math.floor(v*px)/px,w=Math.ceil(136*s),h=Math.ceil((HOME_TOP+10)*s),x=snap(den()-68*s),y=snap(floor()-HOME_TOP*s),keep=[OX,OY];
+ bed.width=Math.ceil(w*D);bed.height=Math.ceil(h*D);bed.style.width=bed.width/D+'px';bed.style.height=bed.height/D+'px';bed.style.transform=`translate(${x}px,${y}px)`;
  c=ground;OX=x;OY=y;place(s,den(),floor());lawn();c.save();c.scale(1,.98);drawHome(c,st.animal,lit);c.restore();c=main;[OX,OY]=keep;
 }
 function draw(dt){
@@ -959,14 +960,14 @@ function frame(now){
  if(lite){
   if(!eased)pace=mix(pace,Math.min(now-seen,100),.02);seen=now;if(pace>22)slow=now+30000;
   const still=st.home&&!st.play&&!st.carry&&!st.toss&&!moving()&&!P.length;
-  if((still||now<slow&&!st.swap)&&now-last<30)return;
+  if((still||(weak||now<slow)&&!st.swap)&&now-last<30)return;
  }
  if(now-last<rest()-9)return;
  const raw=(now-last)/1000;last=now;if(raw<=0)return;const dt=Math.min(raw,.1);
  brain(dt);draw(dt);
  const q=interactive();if(q!==wanted){wanted=q;onInteractive(q)}
 }
-export const debug={lite,isSlow:()=>last<slow,st,S,play,choose,brain,draw,setAnimal,area,parts:()=>P.length,view:()=>[OX,OY,VW,VH]};
+export const debug={lite,weak,isSlow:()=>last<slow,st,S,play,choose,brain,draw,setAnimal,area,parts:()=>P.length,view:()=>[OX,OY,VW,VH]};
 let onInteractive=()=>{},onStartup=async()=>false;
 export const start=(state,interact,startup)=>{
  onState=state;onInteractive=interact;onStartup=startup;save();if(!st.chosen)openPicker();
