@@ -36,3 +36,8 @@ của người dùng trong menu khay. Bản dev không tự bật.
 
 App chỉ đọc vị trí và nút chuột, cùng vị trí của cửa sổ đang ở trên cùng. Không đọc tiêu đề
 hay nội dung cửa sổ, không gửi gì ra mạng.
+
+## Bản quyền
+
+© 2026 Aogie Program. Giữ mọi quyền. Được tải và dùng miễn phí cho cá nhân; không được sao chép,
+sửa, đăng lại hay bán khi chưa có sự đồng ý bằng văn bản. Xem `LICENSE`.

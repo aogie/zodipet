@@ -2,7 +2,7 @@
   "name": "zodipet",
   "private": true,
   "version": "0.2.11",
-  "license": "MIT",
+  "license": "UNLICENSED",
   "type": "module",
   "scripts": {
     "dev": "vite",
