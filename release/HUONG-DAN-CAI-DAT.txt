@@ -1,4 +1,4 @@
-ZODIPET 0.2.12 - HƯỚNG DẪN CÀI ĐẶT
+ZODIPET 0.2.13 - HƯỚNG DẪN CÀI ĐẶT
 
 ĐANG DÙNG BẢN CŨ TÊN "goat_cursor" HOẶC "Dê con trỏ"?
 Chọn Thoát ở biểu tượng dê và gỡ bản đó trước khi cài ZodiPet.
