@@ -39,9 +39,9 @@ const KINDS: [(&str, &str); 3] = [
 const DEFAULT_NAME: &str = "Dê";
 const MOODS: [(&str, &str); 4] = [
     ("happy", "Vui vẻ"),
-    ("tired", "Mệt mỏi"),
-    ("angry", "Giận sếp"),
-    ("sick", "Ốm rồi"),
+    ("tired", "Buồn ngủ"),
+    ("angry", "Dỗi xíu"),
+    ("sick", "Ốm nhẹ"),
 ];
 const SIZES: [(&str, &str, f64); 4] = [
     ("0.6", "Nhỏ", 0.6),
