@@ -29,20 +29,20 @@ const all=Object.values(S);
 
 const MOOD={
  happy:{lid:1,brow:-.1,smile:1,head:-.06,headY:0,ear:-.25,red:0,joy:1,k:85,tail:1},
- tired:{lid:.62,brow:-.2,smile:.25,head:.22,headY:4,ear:.5,red:0,joy:0,k:24,tail:.25},
- angry:{lid:.85,brow:.4,smile:-.55,head:.1,headY:1,ear:.2,red:.45,joy:0,k:130,tail:.5},
- sick:{lid:.64,brow:-.2,smile:.1,head:.16,headY:4,ear:.6,red:0,joy:0,k:22,tail:.15}};
+ tired:{lid:.66,brow:-.42,smile:-.45,head:.3,headY:5,ear:.75,red:0,joy:0,k:24,tail:.1},
+ angry:{lid:.72,brow:.62,smile:-1,head:.16,headY:1,ear:.35,red:.8,joy:0,k:130,tail:.4},
+ sick:{lid:.56,brow:-.34,smile:-.7,head:.2,headY:5,ear:.85,red:0,joy:0,k:22,tail:.05}};
 const w={happy:1,tired:0,angry:0,sick:0};
 const SAY={
- happy:['Be be!','Năm mới vui ghê!','Lì xì đâu?','Hihi!','Hôm nay đẹp trời ghê!','Dê cưng không nè?','Tết này về quê không?','Bấm nữa đi!','Yêu bạn nhất!','Cười cái coi!','Bánh chưng hay bánh tét?','Nhột quá à!','Năm nay là năm của dê!','Có cỏ non không?','Bạn giỏi ghê!','Vui như Tết!','Mặc áo mới chưa?','Mùi mứt gừng thơm quá!','Dê dễ thương quá trời!','Chúc bạn phát tài!','La la la~','Hôm nay vui quá trời!','Cười lên cho đời tươi!','Có bạn là dê vui rồi!','Đập tay cái nào!','Ôm một cái nha!','Bạn làm tốt lắm đó!','Dê thương bạn ghê!'],
- tired:['Haizz…','Mấy giờ rồi?','Sắp tới giờ ngủ rồi hả…','Oáp…','Mơ giấc mơ đẹp nha…','Cà phê đâu rồi…','Mắt dê díp lại rồi…','Năm phút nữa thôi…','Sạc pin xíu là khoẻ…','Nghỉ chút rồi chơi tiếp…','Buồn ngủ quá…','Cái gối này êm ghê…','Ru dê ngủ đi…','Tối qua ham chơi quá…','Ổ rơm ơi, dê tới đây…','Dê cần cái gối…','Từ từ đã…','Ngáp cái cho đã…'],
- sick:['Khụ khụ…','Dê ốm rồi…','Mai là dê khoẻ liền…','Có bạn chăm là khoẻ…','Trán dê âm ấm nè…','Sổ mũi xíu thôi…','Cho dê xin chén cháo…','Ôm dê cái là hết liền…','Hôm nay dê được cưng nha…','Xoa đầu là mau khoẻ đó…','Lạnh quá, đắp chăn đi…','Uống thuốc giỏi có kẹo không…','Nằm xíu rồi chơi tiếp…','Bớt nóng rồi nè…','Giọng dê hơi khàn thôi…','Mai mình chơi bù nha…'],
- angry:['BE!!!','Lại họp nữa hả?!','Deadline chờ chút nha!','Tăng lương đi!','Chơi với dê trước đã!','Sửa lần thứ mười rồi đó!','Dê dỗi rồi, dỗ đi!','Từ từ thôi nào!','Chọc dê hoài nha!','Cuối tuần phải đi chơi!','Thưởng Tết đâu?!','Xoa đầu là dê hết dỗi!','Họp chi mà họp hoài!','Phồng má lên nè!','Dỗi một phút thôi đó!','Ai duyệt cái này vậy?!','Cho kẹo là dê huề!','Hừ hừ hừ!']};
+ happy:['Be be!','Năm mới vui ghê!','Lì xì đâu?','Hihi!','Hôm nay đẹp trời ghê!','Dê cưng không nè?','Tết này về quê không?','Bấm nữa đi!','Yêu bạn nhất!','Cười cái coi!','Bánh chưng hay bánh tét?','Nhột quá à!','Năm nay là năm của dê!','Có cỏ non không?','Bạn giỏi ghê!','Vui như Tết!','Mặc áo mới chưa?','Mùi mứt gừng thơm quá!','Dê dễ thương quá trời!','Chúc bạn phát tài!'],
+ tired:['Haizz…','Mấy giờ rồi?','Cho dê nghỉ Tết…','Oáp…','Mới thứ Hai thôi hả…','Cà phê đâu rồi…','Mắt mở không lên…','Năm phút nữa thôi…','Pin yếu rồi…','Còn bao nhiêu việc nữa…','Buồn ngủ quá…','Chân nặng như đá…','Ai làm giùm dê đi…','Tối qua ngủ có ba tiếng…','Muốn về nhà…','Dê cần cái gối…','Từ từ đã…','Đầu óc trống rỗng…'],
+ sick:['Khụ khụ…','Dê ốm rồi…','Không muốn làm việc nữa…','Xin nghỉ một hôm…','Đầu dê nóng quá…','Thở mệt quá…','Cho dê xin chén cháo…','Người ê ẩm quá…','Hôm nay dê làm không nổi…','Sếp ơi, em mệt…','Lạnh quá, đắp chăn đi…','Uống thuốc đắng lắm…','Dê muốn nằm thôi…','Ba mươi chín độ rồi…','Giọng khàn hết rồi…','Mai chắc cũng nghỉ luôn…'],
+ angry:['BE!!!','Lại họp nữa hả?!','Deadline gì tầm này!','Tăng lương đi!','Tan làm rồi còn nhắn!','Sửa lần thứ mười rồi đó!','Không phải việc của dê!','Gấp gấp cái gì!','Đừng có chọc dê!','Cuối tuần cũng không tha!','Thưởng Tết đâu?!','Dê húc cho bây giờ!','Họp chi mà họp hoài!','Hết chịu nổi rồi!','Để yên cho dê coi!','Ai duyệt cái này vậy?!','Dê nghỉ việc luôn!','Hừ hừ hừ!']};
 
 const MORE={
  happy:['Uống miếng nước đi bạn!','Ngồi thẳng lưng lên nào!','Dê đang canh màn hình nè!','Chuột của bạn chạy nhanh ghê!','Hôm nay làm được nhiều việc chưa?','Cho dê nghe nhạc với!','Bàn làm việc gọn ghê!','Nhìn xa một chút cho đỡ mỏi mắt!'],
  tired:['Chớp mắt cái là hết ngày…','Đóng bớt cửa sổ đi, dê chóng mặt…','Ghế bạn êm không, cho dê ké…','Nghe tiếng gõ phím buồn ngủ ghê…','Dê sạc pin chút nha…'],
- sick:['Đeo khẩu trang cho chắc nha…','Nước ấm ngon ghê…','Mai chắc khoẻ hơn…','Cho dê mượn khăn choàng…'],
+ sick:['Đeo khẩu trang cho chắc nha…','Dê uống nước ấm rồi…','Mai chắc khoẻ hơn…','Cho dê mượn khăn choàng…'],
  angry:['Tắt bớt thông báo đi!','Mạng chậm như rùa!','Máy lại đòi cập nhật hả?!','Ai gửi file cuối bản mười hai vậy?!','Lưu bài chưa đó?!']};
 const HOURS=[[5,['Chào buổi sáng!','Ăn sáng chưa đó?','Ngày mới, năng lượng mới!','Sáng nay trời đẹp không?']],[11,['Trưa rồi, đi ăn thôi!','Bữa nay ăn gì?','Nghỉ trưa chút nha!']],[14,['Chiều rồi, ráng chút nữa!','Trà chiều không bạn?','Buồn ngủ buổi chiều ghê!']],[17,['Tới giờ về chưa?','Hoàng hôn đẹp ghê!','Tối nay ăn món gì?']],[20,['Tối rồi, nghỉ tay thôi!','Hôm nay bạn giỏi lắm!','Mai làm tiếp cũng được mà!']],[23,['Khuya rồi, đi ngủ đi!','Thức khuya hại da lắm!','Trăng lên cao rồi kìa!']]];
 const night=()=>{const h=new Date().getHours();return h>=18||h<6};
@@ -54,26 +54,26 @@ const st={x:W*.5,y:H*.5,px:0,py:0,sp:0,seen:false,down:false,hold:0,charge:0,dra
 let P=[],todo=[],clicks=[],turns=[],lastDx=0,ax=st.x,ay=st.y;
 const later=(t,f)=>todo.push({t:st.t+t,f});
 const VAR={
- 'Ơ!!':{happy:['Ơ!!','Dậy chơi thôi!','Giật cả mình!','Có cỏ hả?'],tired:['Hả hả?!','Dê có ngủ đâu…','Cho ngủ tiếp đi…','Mới nhắm mắt mà…'],angry:['Ai gọi?!','Để yên cho dê ngủ!','Đang mơ đẹp mà!','Lại gì nữa?!'],sick:['Hả… sáng rồi hả…','Đang mơ hết bệnh mà…','Khụ… ai đó…','Cho dê nằm thêm…']},
- 'Chóng mặt quá…':{happy:['Quay vòng vòng vui ghê!','Sao có ba con trỏ vậy ta?','Hoa cả mắt luôn!'],tired:['Trời đất quay cuồng…','Lắc như ru ngủ…','Thôi dê nằm luôn…'],angry:['Trời đất xoay tròn!','Ê ê, từ từ!','Chọc dê hả?!'],sick:['Xoay mòng mòng…','Lắc nhẹ thôi nha…','Chóng mặt… khụ khụ…']},
- 'Bay lênnn!':{happy:['Bay lênnn!','Tới mặt trăng luôn!','Cao nữa điii!'],tired:['Ơ… đang ngủ mà…','Bay thì bay…','Khỏi đi bộ…'],angry:['NÉM DÊ HẢ?!','Biết tay dêee!','Mà… cũng vui!'],sick:['Bay cho mau khoẻee…','Nhẹ thôiii… khụ…','Gió mát ghê…']},
- 'Vèooo!':{happy:['Vèooo!','Siêu dê đây!','Phóng nàooo!'],tired:['Ơ ơ… từ từ…','Trôi đi đâu đây…','Oáp… bay hả…'],angry:['Ê!!! Ai cho ném?!','Dỗi rồi nhaaa!','Hừuuu!!!'],sick:['Khụuuu…','Rớt khăn chườm rồi…','Ối… bay luôn…']},
- 'Bốp!':{happy:['Bốp!','Ui cha, vui ghê!','Trúng tường rồi!'],tired:['Ui…','Tường êm ghê…','Đụng gì rồi…'],angry:['Ai để tường ở đây?!','Hừ!','Bức tường này cứng ghê!'],sick:['Ui… thổi phù phù đi…','Khụ… trúng rồi…','Tường ơi né dê với…']},
- 'Úi da…':{happy:['Úi da, chơi lại không?','Ê mông mà vui!','Thấy sao luôn!'],tired:['Úi da… nằm đây luôn…','Lần sau đỡ dê với…','Nằm đây êm ghê…'],angry:['Xoa mông dê đi!','Đền cục kẹo đi!','Dê méc sếp… à thôi!'],sick:['Úi da… thổi cho dê đi…','Dán miếng băng xinh xinh nha…','Êm mông rồi nè…']},
- 'Hử?':{happy:['Hử?','Gọi dê hả?','Có quà hả?'],tired:['Hử… gì vậy…','Nói nhỏ thôi…','Chơi gì hả…'],angry:['Gì nữa?!','Nói lẹ đi!','Hỏi gì?!'],sick:['Dạ… khụ…','Dê nghe không rõ…','Hử… mệt quá…']},
+ 'Ơ!!':{happy:['Ơ!!','Dậy chơi thôi!','Giật cả mình!','Có cỏ hả?'],tired:['Hả hả?!','Dê có ngủ đâu…','Cho ngủ tiếp đi…','Mới nhắm mắt mà…'],angry:['Ai gọi?!','Để yên cho dê ngủ!','Phá giấc hoài!','Lại gì nữa?!'],sick:['Hả… sáng rồi hả…','Đang mơ hết bệnh mà…','Khụ… ai đó…','Cho dê nằm thêm…']},
+ 'Chóng mặt quá…':{happy:['Quay vòng vòng vui ghê!','Sao có ba con trỏ vậy ta?','Hoa cả mắt luôn!'],tired:['Trời đất quay cuồng…','Đã mệt còn bị lắc…','Thôi dê nằm luôn…'],angry:['Lắc nữa dê húc!','DỪNG LẠI!!!','Chọc dê hả?!'],sick:['Xoay mòng mòng…','Đang ốm mà lắc hoài…','Chóng mặt… khụ khụ…']},
+ 'Bay lênnn!':{happy:['Bay lênnn!','Tới mặt trăng luôn!','Cao nữa điii!'],tired:['Ơ… đang ngủ mà…','Bay thì bay…','Khỏi đi bộ…'],angry:['NÉM DÊ HẢ?!','Biết tay dêee!','Quá đáng!!!'],sick:['Dê ốm mà némmm…','Nhẹ thôiii… khụ…','Cứu… bác sĩ ơi…']},
+ 'Vèooo!':{happy:['Vèooo!','Siêu dê đây!','Phóng nàooo!'],tired:['Ơ ơ… từ từ…','Trôi đi đâu đây…','Oáp… bay hả…'],angry:['Ê!!! Ai cho ném?!','Bực rồi nhaaa!','Hừuuu!!!'],sick:['Khụuuu…','Rớt khăn chườm rồi…','Ối… đau đầu…']},
+ 'Bốp!':{happy:['Bốp!','Ui cha, vui ghê!','Trúng tường rồi!'],tired:['Ui…','Tường êm ghê…','Đụng gì rồi…'],angry:['AI ĐỂ TƯỜNG Ở ĐÂY?!','Hừ!','Đau nha!!!'],sick:['Ui… đau thêm nữa…','Khụ… trúng rồi…','Hu hu…']},
+ 'Úi da…':{happy:['Úi da, chơi lại không?','Ê mông mà vui!','Thấy sao luôn!'],tired:['Úi da… nằm đây luôn…','Lần sau đỡ dê với…','Khỏi dậy nữa…'],angry:['Đau đó biết không?!','Đền đi!!!','Dê méc sếp… à thôi!'],sick:['Úi da… ốm thêm rồi…','Cho dê vô viện…','Đau hết cả người…']},
+ 'Hử?':{happy:['Hử?','Gọi dê hả?','Có quà hả?'],tired:['Hử… gì vậy…','Nói nhỏ thôi…','Việc nữa hả…'],angry:['Gì nữa?!','Nói lẹ đi!','Hỏi gì?!'],sick:['Dạ… khụ…','Dê nghe không rõ…','Hử… mệt quá…']},
  'Đi đâu đó?':{happy:['Đi đâu đó?','Muốn chơi gì nè?','Chọn đi, dê chờ!'],tired:['Chọn cái nào nhẹ thôi…','Cho dê nghỉ nha…','Chọn nhanh dê ngủ…'],angry:['Chọn lẹ đi!','Không họp đâu đó!','Lại bắt dê làm gì?!'],sick:['Có cháo không…','Cho dê nằm nha…','Đừng bắt dê chạy…']},
- 'Xong rồi!':{happy:['Xong rồi!','Dê khoẻ ghê chưa!','Nhẹ hều à!','Nhờ có dê đó!'],tired:['Xong… nghỉ được chưa…','Xong rồi, giỏi ghê…','Thưởng dê giấc ngủ nha…','Việc cuối nha…'],angry:['Xong! Trả lương đi!','Thấy dê giỏi chưa!','Tự kéo lần sau đi!','Hừ, xong rồi đó!'],sick:['Xong… khụ khụ…','Dê giỏi không nè…','Cho dê nằm được chưa…','Ốm mà vẫn khoẻ ghê…']},
- 'Dô ta!':{happy:['Dô ta!','Hây da!','Cố lên!','Một hai ba!','Sắp tới rồi!','Đẩy nè!'],tired:['Nặng quá…','Còn xa không…','Sắp tới rồi…','Ráng… chút nữa…'],angry:['Nặng mà kéo được!','Dê khoẻ lắm đó!','Hừ… hừ!','Kéo nè! Kéo nè!'],sick:['Khụ… nặng…','Dê đang ốm mà…','Từ từ mà tới…','Hây… da…']},
- 'Chơi với dê đi!':{happy:['Chơi với dê đi!','Bạn làm gì đó?','Xoa đầu dê đi!','Uống nước chưa?','Dê nhớ bạn!','Có gì vui không?','Cho dê xem với!'],tired:['Bạn cũng mệt hả?','Nghỉ tay xíu nha…','Cho dê dựa chút…','Về chưa bạn ơi…','Pha dê ly cà phê…'],angry:['Sếp có ở đây không?!','Bạn đứng về phe dê nha!','Nghe dê kể chuyện nè!','Đừng làm thêm giờ nữa!'],sick:['Sờ trán dê coi…','Bạn có thuốc không…','Đứng xa xa cho khoẻ nha…','Bạn giữ sức khoẻ nha…']},
- 'Lên nóc nhà!':{happy:['Lên nóc nhà!','Đáp chuẩn chưa!','Trên này mát ghê!','Dê là vua ở đây!'],tired:['Nằm đây luôn nha…','Leo xong nằm nghỉ…','Trên này yên tĩnh…'],angry:['Đừng ai lên đây!','Đứng đây hóng gió!','Chỗ này của dê!'],sick:['Leo chi cho mệt…','Gió lạnh quá…','Khụ… xuống sao đây…']},
- 'Chào bạn!':{happy:['Chào bạn!','Be~','Nhìn dê nè!','Hế lô!','Chúc mừng năm mới!','Vẫy tay cái coi!'],tired:['Chào… oáp…','Dê thức rồi nè…'],angry:['Thấy dê dỗi dễ thương không!','Chào! Mà còn dỗi nha!'],sick:['Chào… khụ khụ…','Thấy bạn là khoẻ rồi…']},
- 'Đi chơi thôi!':{happy:['Đi chơi thôi!','Ra ngoài xíu nha!','Dê đi chút về liền!','Coi nhà giùm dê nha!','Đi kiếm gì chơi đây!'],tired:['Đi bộ cho tỉnh ngủ…','Đi mua cà phê…','Lết ra ngoài chút…','Ngồi hoài mỏi lưng…'],angry:['Đi cho hạ hoả!','Tránh đường cho dê!','Đi tìm sếp nói chuyện!','Đi chơi cho vui!'],sick:['Đi mua thuốc…','Ra phơi nắng chút…','Đi khám bệnh đây…','Hít thở chút… khụ…']},
- 'Về tới nhà!':{happy:['Về nhà rồi!','Nhà mình là nhất!','Cỏ nhà mình vẫn êm nhất!','Dê về rồi nè!'],tired:['Cuối cùng cũng về…','Đi hoài mỏi chân…','Nằm cái đã…','Giường ơi, dê về…'],angry:['Về nhà hết dỗi!','Gõ cửa nhớ đem quà!','Về nhà là nhất!','Nằm xíu là vui!'],sick:['Về nằm nghỉ thôi…','Đắp chăn đây…','Đi có chút mà mệt…','Nhà ấm hơn rồi…']},
+ 'Xong rồi!':{happy:['Xong rồi!','Dê khoẻ ghê chưa!','Nhẹ hều à!','Nhờ có dê đó!'],tired:['Xong… nghỉ được chưa…','Rã rời luôn…','Hết pin rồi…','Việc cuối nha…'],angry:['Xong! Trả lương đi!','Hết việc sai dê nha!','Tự kéo lần sau đi!','Hừ, xong rồi đó!'],sick:['Xong… khụ khụ…','Ráng hết nổi rồi…','Cho dê nằm được chưa…','Đang ốm mà cũng kéo…']},
+ 'Dô ta!':{happy:['Dô ta!','Hây da!','Cố lên!','Một hai ba!','Sắp tới rồi!','Đẩy nè!'],tired:['Nặng quá…','Còn xa không…','Dê đuối rồi…','Ráng… chút nữa…'],angry:['Nặng muốn chết!','Sao dê phải làm?!','Hừ… hừ!','Việc này của ai?!'],sick:['Khụ… nặng…','Dê đang ốm mà…','Hụt hơi quá…','Không nổi đâu…']},
+ 'Chơi với dê đi!':{happy:['Chơi với dê đi!','Bạn làm gì đó?','Xoa đầu dê đi!','Uống nước chưa?','Dê nhớ bạn!','Có gì vui không?','Cho dê xem với!'],tired:['Bạn cũng mệt hả?','Nghỉ tay xíu nha…','Cho dê dựa chút…','Về chưa bạn ơi…','Pha dê ly cà phê…'],angry:['Sếp có ở đây không?!','Bạn đứng về phe dê nha!','Nghe dê kể tội sếp nè!','Đừng làm thêm giờ nữa!'],sick:['Sờ trán dê coi…','Bạn có thuốc không…','Đứng xa xa cho khoẻ nha…','Bạn giữ sức khoẻ nha…']},
+ 'Lên nóc nhà!':{happy:['Lên nóc nhà!','Đáp chuẩn chưa!','Trên này mát ghê!','Dê là vua ở đây!'],tired:['Nằm đây luôn nha…','Leo mệt xỉu…','Trên này yên tĩnh…'],angry:['Đừng ai lên đây!','Giẫm cho bõ ghét!','Chỗ này của dê!'],sick:['Leo chi cho mệt…','Gió lạnh quá…','Khụ… xuống sao đây…']},
+ 'Chào bạn!':{happy:['Chào bạn!','Be~','Nhìn dê nè!','Hế lô!','Chúc mừng năm mới!','Vẫy tay cái coi!'],tired:['Chào… oáp…','Dê vẫn còn sống…'],angry:['Nhìn gì mà nhìn!','Chào cái gì!'],sick:['Chào… khụ khụ…','Dê yếu lắm…']},
+ 'Đi chơi thôi!':{happy:['Đi chơi thôi!','Ra ngoài xíu nha!','Dê đi chút về liền!','Coi nhà giùm dê nha!','Đi kiếm gì chơi đây!'],tired:['Đi bộ cho tỉnh ngủ…','Đi mua cà phê…','Lết ra ngoài chút…','Ngồi hoài mỏi lưng…'],angry:['Đi cho hạ hoả!','Tránh đường cho dê!','Đi tìm sếp nói chuyện!','Ở nhà bực quá!'],sick:['Đi mua thuốc…','Ra phơi nắng chút…','Đi khám bệnh đây…','Hít thở chút… khụ…']},
+ 'Về tới nhà!':{happy:['Về nhà rồi!','Nhà mình là nhất!','Cỏ nhà mình vẫn êm nhất!','Dê về rồi nè!'],tired:['Cuối cùng cũng về…','Đi hoài mỏi chân…','Nằm cái đã…','Giường ơi, dê về…'],angry:['Về! Khỏi gặp ai!','Đừng ai gõ cửa!','Tắt điện thoại luôn!','Ra ngoài thêm bực!'],sick:['Về nằm nghỉ thôi…','Đắp chăn đây…','Đi có chút mà mệt…','Nhà ấm hơn rồi…']},
  'Chạyyy!':{happy:['Chạyyy!','Đua không?','Bắt dê đi!'],angry:['TRÁNH RA!!!','Chạy cho bớt tức!','Đừng cản dê!']},
- 'Vào!!!':{happy:['Vào!!!','Siêu phẩm!','Dê đá hay chưa!'],tired:['Vào rồi… nghỉ nha…','Đá một trái thôi…','Hết hơi rồi…'],angry:['Sút bay cục tức!','Đá xong hết dỗi!','Vô! Hừ!'],sick:['Đá nhẹ thôi… khụ…','Vào rồi… chóng mặt…','Dê làm khán giả thôi…']},
- 'Ngon ghê!':{happy:['Ngon ghê!','Cỏ tươi quá!','Thêm miếng nữa!','No căng bụng!'],tired:['Có sức lại chút rồi…','Ăn xong buồn ngủ…','Bữa trưa trễ quá…'],angry:['Ăn cho hả giận!','Nhai nhai nhai!','No rồi, đỡ bực chút!'],sick:['Ăn vô thấy khoẻ…','Ráng ăn cho khoẻ…','Có cháo không…']},
+ 'Vào!!!':{happy:['Vào!!!','Siêu phẩm!','Dê đá hay chưa!'],tired:['Vào rồi… nghỉ nha…','Đá một trái thôi…','Hết hơi rồi…'],angry:['Tưởng tượng là mặt sếp!','Sút cho bõ ghét!','Vô! Hừ!'],sick:['Đá nhẹ thôi… khụ…','Vào rồi… chóng mặt…','Dê làm khán giả thôi…']},
+ 'Ngon ghê!':{happy:['Ngon ghê!','Cỏ tươi quá!','Thêm miếng nữa!','No căng bụng!'],tired:['Có sức lại chút rồi…','Ăn xong buồn ngủ…','Bữa trưa trễ quá…'],angry:['Ăn cho hả giận!','Nhai nhai nhai!','No rồi, đỡ bực chút!'],sick:['Miệng đắng nghét…','Ráng ăn cho khoẻ…','Có cháo không…']},
  'Dưa ngọt lịm!':{happy:['Dưa ngọt lịm!','Dưa đỏ may mắn!','Mát ruột ghê!'],tired:['Mát… tỉnh ngủ chút…','Ngọt ghê, đỡ mệt…','Thêm miếng nữa thôi…']},
- 'Hắt xì!':{happy:['Hắt xì!','Ắt xì! Ai nhắc dê vậy?','Hắt xì! Hihi!'],tired:['Hắt… xì…','Ắt xì… máy lạnh quá…'],angry:['HẮT XÌ!!!','Ắt xì! Ai nhắc dê đó?!'],sick:['Hắt xì… khụ khụ…','Ắt xì… hết khăn giấy rồi…']},
+ 'Hắt xì!':{happy:['Hắt xì!','Ắt xì! Ai nhắc dê vậy?','Hắt xì! Hihi!'],tired:['Hắt… xì…','Ắt xì… máy lạnh quá…'],angry:['HẮT XÌ!!!','Ắt xì! Bực ghê!'],sick:['Hắt xì… khụ khụ…','Ắt xì… hết khăn giấy rồi…']},
  'Lì xì!!!':{happy:['Lì xì!!!','Tiền vô như nước!','Dê giàu rồi!'],tired:['Lì xì… tỉnh liền…','Để dành trả tiền cà phê…','Có động lực chút rồi…'],angry:['Thưởng Tết phải vậy chứ!','Thôi, tạm tha!','Giờ mới chịu đưa!'],sick:['Có tiền mua thuốc rồi…','Lì xì… khoẻ hẳn ra…','Cảm ơn… khụ…']},
  'Tết đến rồi!':{happy:['Tết đến rồi!','Tùng dinh dinh!','Rộn ràng quá!'],angry:['Đánh cho hả giận!','Tùng! Nghỉ Tết đi!','Trống này thay cho lời nói!']},
  'Kho báu kìa!!!':['Kho báu kìa!!!','Dê tìm được kho báu!','Rương này đầy vàng luôn!'],
@@ -83,11 +83,11 @@ const VAR={
  'Bụp bụp!':{happy:['Bụp bụp!','Bể hết rồi!','Nữa đi, nữa đi!'],tired:['Bụp… thư giãn ghê…','Nhìn bong bóng buồn ngủ…','Hết rồi hả…']},
  'Hắt xì! Hoa đẹp ghê!':{happy:['Hắt xì! Hoa đẹp ghê!','Mùa xuân tới rồi!','Hoa rơi đầy đầu nè!'],tired:['Ngắm hoa đỡ mệt ghê…','Ước gì được nghỉ Tết…','Hắt xì… đẹp ghê…'],sick:['Hắt xì… dị ứng phấn hoa…','Hoa đẹp mà không ngửi được…','Tết này chắc nằm nhà…']},
  'Phù… mệt mà vui!':{happy:['Phù… mệt mà vui!','Hết hơi luôn!','Chạy đã quá!'],angry:['Phù… bớt tức rồi!','Hừ… mệt mà hả dạ!','Chạy nữa cũng được!']},
- 'Á á á!!!':{happy:['Á á á!!!','Như tàu lượn!','Nhanh quá nhanh quá!','Nắm chặt vô!'],tired:['Ơ ơ… tỉnh ngủ luôn!','Từ từ… dê già rồi…','Say xe quá…'],angry:['DỪNG TAY LẠI!!!','Chóng mặt mà vui!','Á! Bay luôn!!!'],sick:['Vù vù vù…','Nhẹ tay… khụ khụ…','Nắm tay dê nha…']},
+ 'Á á á!!!':{happy:['Á á á!!!','Như tàu lượn!','Nhanh quá nhanh quá!','Nắm chặt vô!'],tired:['Ơ ơ… tỉnh ngủ luôn!','Từ từ… dê già rồi…','Say xe quá…'],angry:['DỪNG TAY LẠI!!!','Vung nữa dê cắn!','Á! Tức quá!!!'],sick:['Muốn xỉu luôn…','Nhẹ tay… khụ khụ…','Cứu dê… bác sĩ…']},
  'Chúc mừng năm mới!':{happy:['Chúc mừng năm mới!','Năm dê, vui hết cỡ!','Vạn sự như ý!'],tired:['Chúc mừng năm mới… oáp…','Năm mới ngủ nhiều hơn nha…'],angry:['Năm mới bớt họp nha!','Năm mới, tăng lương đi!'],sick:['Năm mới nhiều sức khoẻ… khụ…','Chúc bạn đừng ốm như dê…']},
- 'Chạy theo nè!':{happy:['Chạy theo nè!','Đợi dê với!','Đi đâu dê theo đó!'],tired:['Đi chậm thôi nha…','Vừa đi vừa ngáp nha…'],angry:['Đi thì đi!','Đừng chạy lung tung!'],sick:['Dê đi theo… khụ…','Đợi dê… mệt quá…']},
- 'Làm con trỏ nè!':{happy:['Làm con trỏ nè!','Bấm bằng sừng dê đi!'],tired:['Làm con trỏ… đừng rê nhiều…','Bấm nhẹ thôi…'],angry:['Bấm cho đúng vô!','Coi dê chỉ đường nè!'],sick:['Con trỏ sổ mũi nè…','Bấm nhẹ… khụ…']},
- 'Về góc đây!':{happy:['Về góc đây!','Về nhà chơi thôi!'],tired:['Về nằm đây…','Được nghỉ rồi hả…'],angry:['Về ăn kẹo thôi!','Nhớ qua dỗ dê nha!'],sick:['Về dưỡng bệnh đây…','Cho dê về nằm…']},
+ 'Chạy theo nè!':{happy:['Chạy theo nè!','Đợi dê với!','Đi đâu dê theo đó!'],tired:['Đi chậm thôi nha…','Lại phải chạy hả…'],angry:['Đi thì đi!','Đừng chạy lung tung!'],sick:['Dê đi theo… khụ…','Đợi dê… mệt quá…']},
+ 'Làm con trỏ nè!':{happy:['Làm con trỏ nè!','Bấm bằng sừng dê đi!'],tired:['Làm con trỏ… đừng rê nhiều…','Bấm nhẹ thôi…'],angry:['Bấm cho đúng vô!','Lại bắt dê làm việc!'],sick:['Ốm vẫn phải làm con trỏ…','Bấm nhẹ… khụ…']},
+ 'Về góc đây!':{happy:['Về góc đây!','Về nhà chơi thôi!'],tired:['Về nằm đây…','Được nghỉ rồi hả…'],angry:['Về! Khỏi nói nhiều!','Cho dê yên!'],sick:['Về dưỡng bệnh đây…','Cho dê về nằm…']},
  'Bay nào!':['Bay nào!','Lên mây luôn!','Yahooo!','Tết tới rồi bay thôi!','Lộn một vòng nè!'],
  'Hí hí!':['Hí hí!','Nhún nhún!','Chưa đủ đà!','Giữ lâu hơn đi!'],
  'Oáp… đang thiu thiu mà…':['Oáp… đang thiu thiu mà…','Sắp ngủ được rồi mà…','Đè êm ghê, đè tiếp đi…','Mới chợp mắt thôi…'],
@@ -96,16 +96,16 @@ const VAR={
  'Hứ! Suýt nữa thì nổ!':['Hứ! Suýt nữa thì nổ!','May cho bạn đó!','Dê nhịn đó nha!','Bớt giận rồi!'],
  'Khịt… hụt mất rồi…':['Khịt… hụt mất rồi…','Ủa, hết muốn rồi…','Ngứa mũi quá…','Khịt khịt…'],
  'HẮT XÌIII!!!':['HẮT XÌIII!!!','HẮT XÌ HƠI!!!','ẮT XÌÌÌ!!!'],
- 'Khăn giấy đâu rồi…':['Khăn giấy đâu rồi…','Che miệng rồi mà vẫn to ghê…','Hắt xì xong nhẹ ghê…','Đỡ được một chút…'],
- 'Hừ!!!':['Hừ!!!','Dê giận rồi đó!','Dỗ dê đi nè!'],
- 'Dê ốm rồi…':['Dê ốm rồi…','Dê cần được cưng…','Chắc dê bị cảm rồi…'],
+ 'Khăn giấy đâu rồi…':['Khăn giấy đâu rồi…','Che miệng rồi mà vẫn to ghê…','Choáng váng quá…','Đỡ được một chút…'],
+ 'Hừ!!!':['Hừ!!!','Dê giận rồi đó!','Đừng nói chuyện với dê!'],
+ 'Dê ốm rồi…':['Dê ốm rồi…','Khó ở trong người quá…','Chắc dê bị cảm rồi…'],
  'Be be!':['Be be!','Vui trở lại rồi nè!','Tết là phải vui!'],
- 'Hừ! Nhớ đó!':['Hừ! Nhớ đó!','Lần sau nhớ đem kẹo!','Dê ghi sổ rồi nha!','Xin lỗi dê đi!'],
+ 'Hừ! Nhớ đó!':['Hừ! Nhớ đó!','Lần sau dê húc!','Dê ghi sổ rồi nha!','Xin lỗi dê đi!'],
  'Cảm ơn… khụ khụ…':['Cảm ơn… khụ khụ…','Nằm xuống được rồi…','Nhẹ tay ghê, cảm ơn…'],
  'Oáp… tới nơi rồi hả?':['Oáp… tới nơi rồi hả?','Đang ngủ ngon mà…','Tới trạm cuối rồi hả…'],
  'Về nhà rồi!':['Về nhà rồi!','Tới nhà rồi nè!','Nhà êm ghê!'],
- 'Lạnh quá…':['Lạnh quá…','Ôm dê cho ấm đi…','Ai tắt máy lạnh giùm…'],
- 'Hứ!':['Hứ!','Hứ, không thèm!','Dỗi cho biết!'],
+ 'Lạnh quá…':['Lạnh quá…','Run hết cả người…','Ai tắt máy lạnh giùm…'],
+ 'Hứ!':['Hứ!','Hứ, không thèm!','Bực cái mình!'],
  'Cháo ấm bụng quá…':['Cháo ấm bụng quá…','Khoẻ hơn một chút rồi…','Cho dê thêm chén nữa…'],
  'Ú òa!!!':['Ú òa!!!','Hù!!!','Dê đây nè!'],
  'Hết deadline!':['Hết deadline!','Xé cho hả giận!','Báo cáo gì nữa!'],
@@ -139,7 +139,7 @@ function react(){
 const HOLD={
  happy:[['Chuẩn bị nè…','Nén lò xo…','Lấy đà nha…','Hai, ba…'],['Thả ra là bay!','Đủ đà rồi đó!','Căng lắm rồi!','Sẵn sàng phóng!']],
  tired:[['Mềm người quá…','Êm ghê…','Dê tan chảy rồi…','Nằm xíu nha…'],['Khò… khò…','Khò… cỏ ngon quá…','Zzz… đừng gọi dê…','Khò… sếp đi rồi hả…']],
- angry:[['Đừng có đè!','Dê phồng lên nè!','Nè nè nè!','Dê nóng rồi đó!'],['Sắp nổ rồi nha!!!','Căng phồng rồi!!!','Ba… hai… một…','Tránh xa ra!!!']],
+ angry:[['Đừng có đè!','Bỏ tay ra!','Nè nè nè!','Dê nóng rồi đó!'],['Sắp nổ rồi nha!!!','Hết chịu nổi rồi!!!','Ba… hai… một…','Tránh xa ra!!!']],
  sick:[['Hắt…','Mũi ngứa…','Ơ… ơ…','Sắp…'],['Hắt… hắt…','Tới rồi… tới rồi…','Hắt… hắt… hắt…','Né ra… hắt…']]};
 const burst=q=>{
  const m=st.hk,full=q>.8,s=scale(),d=Math.sign(S.dir.x)||1;st.hs=0;
@@ -150,7 +150,7 @@ const burst=q=>{
   later(1.6,()=>{if(!st.down&&!st.carry){st.yawn=1.4;S.headY.v+=60;say('Cho ngủ thêm 5 phút…',1.7)}});return}
  if(m==='angry'){
   if(!full){S.sq.v+=5;puff(8,nose.x,nose.y,d*1.8);S.head.v+=8;say('Hứ! Suýt nữa thì nổ!',1.3);return}
-  S.swell.v-=9;S.sq.v+=9;S.ear.v-=16;st.temper=Math.max(0,st.temper-60);say(pick(['BÙMMM!!!','HẾT GIẬN RỒI!!!','NHẸ CẢ NGƯỜI!!!','XẢ HƠI NÀO!!!','BEEEEE!!!']),1.6);
+  S.swell.v-=9;S.sq.v+=9;S.ear.v-=16;st.temper=Math.max(0,st.temper-30);say(pick(['KHÔNG LÀM NỮA!!!','BÙMMM!!!','TỨC QUÁ ĐI!!!','NGHỈ VIỆC!!!','ĐỦ RỒI NHA!!!','BEEEEE!!!']),1.6);
   const x=foot.x,y=foot.y-34*s;['#c9142b','#ff7a1a','#ffd65c'].forEach((c,i)=>later(i*.09,()=>spawn(1,()=>({k:'ring',x,y,life:.55,s:(20+i*16)*s,c}))));
   spawn(26,()=>{const a=R()*TAU,v=190+R()*280;return{k:'star',x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,drag:3.4,life:.6+R()*.4,s:5+R()*6,r:R()*TAU,vr:9,c:pick(['#fff3d6','#ff7a1a','#c9142b','#ffd65c'])}});
   for(const k of[-1,1])puff(8,x,y,k*2.4);
@@ -162,12 +162,12 @@ const burst=q=>{
 const lift=()=>{st.carry=true;st.play=st.toss=null;st.sleep=st.chew=false;st.ct=0;st.cvx=st.cvy=0;st.qx=null;st.fear=0;st.cs='';st.csT=0;st.grab=true;S.sq.v-=6;S.ear.v-=10;document.documentElement.classList.add('hold')};
 const LINES={
  look:['Ơ, đi đâu vậy?','Bế dê hả?','Ủa?','Chở dê đi chơi hả?','Tự nhiên nhẹ hẫng!','Dê biết bay hả?'],
- high:['Cao quá!','Giữ chắc nha!','Thấy cả thành phố!','Mây ở ngay đây nè!','Vẫy tay chào mây nè!','Nhà dê nhỏ xíu kìa!'],
+ high:['Cao quá!','Đừng thả nha…','Thấy cả thành phố!','Mây ở ngay đây nè!','Dê sợ độ cao…','Nhà dê nhỏ xíu kìa!'],
  comfy:['Thích ghê!','Bế nữa đi!','Lơ lửng nè~','Êm như võng!','Ru dê đi~','Ở đây luôn nha!'],
- kick:['Thả ra!!!','Bỏ dê xuống!','Dỗi nha, dỗi nha!','Ai cho bế?!','Dê có chân mà!','Đếm tới ba đó!'],
+ kick:['Thả ra!!!','Bỏ dê xuống!','Hừ hừ!','Ai cho bế?!','Dê có chân mà!','Đếm tới ba đó!'],
  limp:['Zzz… ru dê hả…','Mềm nhũn rồi…','Chở dê về nhà đi…','Khò… nhẹ thôi…','Khỏi đi bộ, đỡ quá…'],
  ill:['Nhẹ tay thôi…','Dê đang ốm mà…','Chở dê đi bác sĩ hả…','Chóng mặt… khụ khụ…','Cho dê về nằm…'],
- bored:['Mỏi cổ quá!','Đổi dê bế bạn nha!','Bế gì lâu vậy?','Tê chân rồi!','Bạn không mỏi tay hả?','Dê muốn đi bộ!']};
+ bored:['Mỏi cổ quá!','Cho dê xuống đi!','Bế gì lâu vậy?','Tê chân rồi!','Bạn không mỏi tay hả?','Dê muốn đi bộ!']};
 const over=()=>Math.abs(st.x-S.x.x)<36*scale()&&st.y>S.y.x-(86+st.z)*scale()&&st.y<S.y.x+6-(st.play?.duck||0);
 const near=()=>Math.hypot(st.x-crown.x,st.y-crown.y-26*scale())<34*scale();
 export const move=(x,y)=>{
@@ -178,8 +178,8 @@ export const move=(x,y)=>{
  const ov=st.home&&over();document.documentElement.classList.toggle('grab',ov||st.carry);if(!st.home||ov||st.carry)wake();
  st.px+=dx;st.py+=dy;
  if(dx){const flipd=Math.sign(dx)!==Math.sign(lastDx),far=Math.abs(lastDx)>80;lastDx=flipd?dx:lastDx+dx;if(flipd&&far&&(st.home?st.carry:!st.down)){turns.push(st.t);turns=turns.filter(t=>st.t-t<.9);
-   if(turns.length>=5&&st.dizzy<=0){st.dizzy=2.2;st.temper=Math.min(100,st.temper+10);turns=[];say('Chóng mặt quá…',1.8)}}}
- if(!st.swap&&!st.down&&near()){st.pet+=Math.min(d,14);if(st.pet>130){st.petT=1.1;st.pet=90;hearts(2);st.temper=Math.max(0,st.temper-20);st.ill=Math.max(0,st.ill-10);st.energy=Math.min(100,st.energy+4)}}
+   if(turns.length>=5&&st.dizzy<=0){st.dizzy=2.2;st.temper=Math.min(100,st.temper+22);turns=[];say('Chóng mặt quá…',1.8)}}}
+ if(!st.swap&&!st.down&&near()){st.pet+=Math.min(d,14);if(st.pet>130){st.petT=1.1;st.pet=90;hearts(1);st.temper=Math.max(0,st.temper-9)}}
  if(st.down&&!st.drag&&Math.hypot(st.x-st.dx0,st.y-st.dy0)>9){st.drag=true;st.charge=0;if(st.home&&st.on)lift()}
 };
 const inMenu=()=>{const b=$('menu').getBoundingClientRect();return st.x>=b.left&&st.x<=b.right&&st.y>=b.top&&st.y<=b.bottom};
@@ -204,7 +204,8 @@ export const up=()=>{
  if(!st.on){S.ear.v-=6;return}
  if(held>.12){burst(held);return}
  clicks.push(st.t);clicks=clicks.filter(t=>st.t-t<1.6);const n=clicks.length;
- if(n>=4)st.temper=Math.min(100,st.temper+(n>5?20:10));
+ if(st.home&&n>=3)st.temper=Math.min(100,st.temper+(n>3?8:24));
+ if(n>=4)st.temper=Math.min(100,st.temper+17);
  if(n>=2&&clicks[n-1]-clicks[n-2]<.3&&n<4){jump(400);flip();return}
  react();
 };
@@ -282,7 +283,7 @@ function play(k,down){
  if(k==='drum')g.sq=0;
  if(k==='leap'){const q=perches();g.to=st.surf&&(down||R()<.85||!q.length)?null:pick(q);const o=st.surf;st.surf=g.to;const b=area();st.surf=o;g.x1=g.to?mix(b.lo,b.hi,.2+R()*.6):clamp(S.x.x+(R()-.5)*300,b.lo,b.hi);g.from=o;g.x0=S.x.x;g.x=g.x1;g.y=b.y}
 }
-const over_=(txt,mood)=>{st.play=null;const a0=area();st.roam=clamp(S.x.x,a0.lo,a0.hi)-a0.l-st.hx;st.roamT=3+R()*3;if(mood){st.temper=Math.max(0,st.temper-30);st.ill=Math.max(0,st.ill-10)}st.playT=7+R()*8;if(txt)say(txt,1.4);if(mood){st.grin=1.4;S.tail.v+=20}};
+const over_=(txt,mood)=>{st.play=null;const a0=area();st.roam=clamp(S.x.x,a0.lo,a0.hi)-a0.l-st.hx;st.roamT=3+R()*3;if(mood)st.temper=Math.max(0,st.temper-15);st.playT=7+R()*8;if(txt)say(txt,1.4);if(mood){st.grin=1.4;S.tail.v+=20}};
 function game(dt,a,s){
  const g=st.play;g.t+=dt;g.cd-=dt;const gx=S.x.x,own=trick(g.k);
  if(own){
@@ -411,11 +412,11 @@ const held_=(dt,s)=>{
  const d=S.dir.x<0?-1:1,ddx=st.cvx-ox,ddy=st.cvy-oy;S.sw.v+=ddx*.0052*d;S.sq.v-=ddy*.0016;S.ear.v+=ddy*.007+Math.abs(ddx)*.003;S.beard.v-=ddx*.012*d;S.tail.v+=ddx*.004;
  st.gx*=Math.exp(-dt*13);st.gy*=Math.exp(-dt*13);
  st.ct+=dt;const sp=Math.hypot(st.cvx,st.cvy);st.fear=Math.max(st.fear-dt*1.1,clamp((sp-650)/700,0,1));
- const m=st.mood,cs=st.fear>.25?'fear':m==='angry'?'kick':m==='sick'?'ill':m==='tired'?'limp':st.ct>20?'bored':st.y<H*.26?'high':st.ct>1.5?'comfy':'look';
+ const m=st.mood,cs=st.fear>.25?'fear':m==='angry'?'kick':m==='sick'?'ill':m==='tired'?'limp':st.ct>10?'bored':st.y<H*.26?'high':st.ct>1.5?'comfy':'look';
  st.csT-=dt;if(cs!==st.cs||st.csT<0){if(cs!==st.cs||R()<.7)say(cs==='fear'?'Á á á!!!':pick(LINES[cs]),cs==='fear'?1:1.7);st.csT=cs==='fear'?1.4:3.2;st.cs=cs}
  const A={look:[2.5,6],fear:[8,20],high:[2,9],comfy:[3.4,3.6],kick:[8,17],limp:[.7,2],ill:[1,3],bored:[5.5,11]}[cs];st.ka=mix(st.ka,A[0],dt*9);st.kp+=dt*A[1];
  if(cs==='kick'||cs==='bored')S.sw.v+=Math.sin(st.kp*.5)*dt*9;if(cs==='comfy')S.sw.v+=Math.sin(st.t*4.2)*dt*4;
- if(st.cd<0.02){if(cs==='comfy'){hearts(1);st.cd=1.3}else if(cs==='fear'&&m!=='happy'){spawn(2,()=>({k:'drop',x:crown.x+(R()-.5)*34*s,y:crown.y+8*s,vx:(R()-.5)*120-st.cvx*.1,vy:-70,g:320,life:.7,s:3*s}));st.cd=.3}else if(cs==='limp'){spawn(1,()=>({k:'z',x:crown.x+16*s,y:crown.y,vx:14,vy:-26,life:2,s:12}));st.cd=1.1}}
+ if(st.cd<0.02){if(cs==='comfy'){hearts(1);st.cd=1.3}else if(cs==='fear'||cs==='high'){spawn(2,()=>({k:'drop',x:crown.x+(R()-.5)*34*s,y:crown.y+8*s,vx:(R()-.5)*120-st.cvx*.1,vy:-70,g:320,life:.7,s:3*s}));st.cd=.3}else if(cs==='limp'){spawn(1,()=>({k:'z',x:crown.x+16*s,y:crown.y,vx:14,vy:-26,life:2,s:12}));st.cd=1.1}}
  st.z=st.vz=0;ax=S.x.x;ay=S.y.x;S.x.v=S.y.v=0};
 function brain(dt){
  st.t+=dt;st.idle+=dt;
@@ -424,31 +425,29 @@ function brain(dt){
  st.pet=Math.max(0,st.pet-dt*60);
  for(const k of['petT','dizzy','puzz','yawn','textT','grin','actT'])st[k]=Math.max(0,st[k]-dt);
  if(st.down&&!st.drag&&st.on&&!st.play?.fly&&st.play?.duck===undefined){st.hold+=dt;if(st.hold>.2&&!st.charge){st.hk=st.mood;st.hs=0;st.play=null;st.roam=st.home?S.x.x-area().l-st.hx:0}if(st.hold>.2)st.charge=Math.min(1,(st.hold-.2)/1.1)}
- st.temper=Math.max(0,st.temper-dt*8);
- st.ill=clamp(st.ill+dt*(st.sleep?-6:st.mood==='sick'?-2:st.mood==='tired'?.7:-1.5),0,100);
- st.energy=clamp(st.energy+(st.home?dt*(st.sleep?5:-(.08+(st.play?.4:0)+S.run.x*.3)):st.idle>2?dt*(st.sleep?14:4):-dt*Math.min(st.sp/1000,1)),0,100);
+ st.temper=Math.max(0,st.temper-dt*5);
+ st.ill=clamp(st.ill+dt*(st.sleep?-6:st.mood==='sick'?-.8:st.mood==='tired'?2.8:-.6),0,100);
+ st.energy=clamp(st.energy+(st.home?dt*(st.sleep?5:-(.15+(st.play?.9:0)+S.run.x*.6)):st.idle>2?dt*(st.sleep?14:4):-dt*Math.min(st.sp/500,2.2)),0,100);
  if(st.pickd==='auto'){let m=st.mood;
-  if(st.temper>62)m='angry';else if(st.ill>60||(m==='sick'&&st.ill>15))m='sick';else if(m==='angry'&&st.temper>40)m='angry';
-  else if(st.energy<15)m='tired';else if(!(m==='tired'&&st.energy<45))m='happy';go(m)}
+  if(st.temper>62)m='angry';else if(st.ill>60||(m==='sick'&&st.ill>15))m='sick';else if(m==='angry'&&st.temper>22)m='angry';
+  else if(st.energy<22)m='tired';else if(!(m==='tired'&&st.energy<55))m='happy';go(m)}
  if(st.play)st.chew=false;else if(st.idle>6&&!st.sleep)st.chew=!st.home;
- const nap=st.home&&st.pickd==='auto',tuck=st.home&&!st.carry&&!st.toss&&(nap?st.energy<30:st.idle>45);
+ const nap=st.home&&st.pickd==='auto',tuck=st.home&&!st.carry&&!st.toss&&(nap?st.energy<10:st.idle>45);
  if(tuck&&st.stay<=0)st.out=0;
- if(st.carry&&st.fear>.4)st.temper=Math.min(100,st.temper+dt*12);
+ if(st.carry)st.temper=Math.min(100,st.temper+dt*(st.fear>.4?13:st.ct>10?11:st.temper>0&&st.cs!=='comfy'?5:0));
  if(st.home&&st.sleep&&(nap?st.energy>92:st.t-st.napT>35)){st.sleep=false;st.idle=0;st.yawn=1.3}
  if(st.menu)st.idle=Math.min(st.idle,1);
  if((st.home?tuck&&st.stay>0&&Math.abs(S.x.v)<12:st.idle>12)&&!st.sleep&&!st.play){st.napT=st.t;st.sleep=true;st.chew=false}
  if(st.actT<=0)st.act='';
  st.next-=dt;
  if(!calm&&st.next<0&&!st.act&&!st.play&&!st.carry&&!st.toss&&!(st.home&&S.run.x>.15)&&st.idle>1.2&&!st.sleep&&!st.down&&st.textT<=0){
-  const a=st.act=st.home&&st.mood!=='sick'&&R()<(st.mood==='happy'?.25:.45)?pick(['sniff','stretch']):pick({happy:['tilt','wag','wag','wave','hop','hop','hum','hum','sneeze'],tired:['tilt','stretch','sneeze','yawn'],angry:['stomp','huff','huff','tilt'],sick:['cough','sneeze','shiver','tilt']}[st.mood]);
-  st.actT={tilt:1.8,wag:1.5,wave:1.7,sneeze:1.3,hop:1.5,hum:2.2,yawn:1.3,stomp:1.4,huff:1.3,sniff:1.7,stretch:1.5,cough:1.4,shiver:1.8}[a];st.next=st.actT+4+R()*4;if(R()<.3&&['tilt','wag','hop','hum','stomp','sniff'].includes(a))say(chat(),1.7);
+  const a=st.act=st.home&&st.mood!=='sick'&&R()<.45?pick(['sniff','stretch']):pick({happy:['tilt','wag','wave','sneeze','wave'],tired:['tilt','sob','sneeze','yawn'],angry:['stomp','stomp','huff','glare'],sick:['cough','cough','shiver','sob']}[st.mood]);
+  st.actT={tilt:1.8,wag:1.5,wave:1.7,sneeze:1.3,sob:1.8,yawn:1.3,stomp:1.4,huff:1.3,glare:1.6,sniff:1.7,stretch:1.5,cough:1.4,shiver:1.8}[a];st.next=st.actT+4+R()*4;if(R()<.3&&['tilt','wag','sob','stomp','glare','sniff'].includes(a))say(chat(),1.7);
   if(a==='sniff')for(let i=0;i<4;i++)later(.45+i*.28,()=>{if(st.act==='sniff'){S.head.v+=3.2;puff(1,nose.x,nose.y+4,Math.sign(S.dir.x)*.5)}});
   if(a==='stretch')later(1,()=>{if(st.act==='stretch'){S.sq.v-=5;S.tail.v+=16}});
   if(a==='cough'){cough(3);if(R()<.6)say(pick(SAY.sick),1.8)}
   if(a==='shiver')say('Lạnh quá…',1.5);
   if(a==='wag'){st.grin=1.4;jump(130);later(.35,()=>jump(130))}
-  if(a==='hop'){st.grin=1.5;for(let i=0;i<3;i++)later(.1+i*.42,()=>{if(st.act!=='hop')return;jump(150);S.tail.v+=12;if(i===2)petals(5)})}
-  if(a==='hum'){st.grin=2.2;for(let i=0;i<4;i++)later(.1+i*.5,()=>{if(st.act==='hum'){S.ear.v-=5;spawn(1,()=>({k:'note',x:crown.x+(R()-.5)*40,y:crown.y,vx:(R()-.5)*40,vy:-50-R()*25,life:1.2,s:15+R()*5,c:pick(['#e2464f','#ff5f7f','#7c4bb0','#2f7d3b'])}))}})}
   if(a==='wave'){st.grin=.9;say('Chào bạn!',1.3)}
   if(a==='yawn')st.yawn=1.3;
   if(a==='sneeze')later(.75,()=>{if(st.act!=='sneeze')return;S.head.v+=16;S.sq.v+=7;S.ear.v-=16;puff(7,nose.x,nose.y,Math.sign(S.dir.x)*2);say('Hắt xì!',.9)});
@@ -506,29 +505,28 @@ function brain(dt){
  S.lie.t=slp;
  S.sq.t=st.charge*.3+(act==='stretch'&&st.actT>.5?.17:0)+br*.022+(st.petT>0?.06:0);
  S.pitch.t=(act==='stretch'&&st.actT>.5?.2:0)+(act==='sniff'?.1:0)+(st.carry?-.62:st.toss?-.12:lead)+(dg?(st.swap?-.17:.15)+Math.sin(st.t*21)*.025:0)-clamp(st.vz/1800,-.2,.2);
- S.head.t=m.head+lead*.4+hop*.012+(slp?.5:0)+(st.chew?.18+Math.sin(st.t*3)*.05:0)+(st.puzz>0?-.42:0)+(st.dizzy>0?Math.sin(st.t*9)*.24:0)+(st.petT>0?-.16:0)+(st.carry?.56+(st.cs==='limp'?.22:0):0)+(dg?(st.swap?-.12:.1):0)+(st.hover?-.1:0)-(st.yawn>0?.3:0)+(act==='tilt'?-.3*Math.sign(Math.sin(st.actT*3.4)):0)+(act==='sneeze'&&st.actT>.55?-.5:0)+(act==='hum'?Math.sin(st.t*7)*.16:0)+(act==='sniff'?.42:0)+(act==='stretch'&&st.actT>.5?-.2:0)+(eat?.3+Math.sin(st.t*13)*.09:0)+(pl&&pl.k==='firework'?-.28:0);
+ S.head.t=m.head+lead*.4+hop*.012+(slp?.5:0)+(st.chew?.18+Math.sin(st.t*3)*.05:0)+(st.puzz>0?-.42:0)+(st.dizzy>0?Math.sin(st.t*9)*.24:0)+(st.petT>0?-.16:0)+(st.carry?.56+(st.cs==='limp'?.22:0):0)+(dg?(st.swap?-.12:.1):0)+(st.hover?-.1:0)-(st.yawn>0?.3:0)+(act==='tilt'?-.3*Math.sign(Math.sin(st.actT*3.4)):0)+(act==='sneeze'&&st.actT>.55?-.5:0)+(act==='sob'?.12+Math.sin(st.t*22)*.03:0)+(act==='glare'?.14:0)+(act==='sniff'?.42:0)+(act==='stretch'&&st.actT>.5?-.2:0)+(eat?.3+Math.sin(st.t*13)*.09:0)+(pl&&pl.k==='firework'?-.28:0);
  S.headY.t=m.headY*.6+slp*1+st.charge*4+hop*.7+br*.8;
  S.ear.t=m.ear+(st.hover?-.5:0)+(slp?.5:0)+S.run.x*.35+(st.puzz>0?-.5:0);
  S.ear.v+=(-S.head.v*2-st.vz*.012+(R()<dt*.35?-160*dt*4:0))*dt*8;
  S.beard.t=clamp(-S.x.v*Math.sign(S.dir.x)/700-(st.swap?-vx/1400:0),-1.1,1.1)+Math.sin(st.t*2)*.05;
  S.tail.t=Math.sin(st.t*(act==='wag'||st.petT>0||st.grin>0?26:8+S.run.x*8))*(act==='wag'||st.petT>0?.8:.5)*m.tail*(1-slp);
- S.puff.t=(st.dizzy>0?0:w.angry*.75)+(act==='huff'&&st.actT>.8?.5:0)+st.charge*.8;S.wet.t=st.petT>0?0:w.sick*.35;S.paw.t=act==='wave'?1:st.play?.paw>0?.7:0;
+ S.puff.t=(st.dizzy>0?0:w.angry*.75)+(act==='huff'&&st.actT>.8?.5:0)+st.charge*.8;S.wet.t=st.petT>0?0:Math.max(w.tired,w.sick*.5,st.dizzy>0?.6:0);S.paw.t=act==='wave'?1:st.play?.paw>0?.7:0;
  st.blink-=dt;if(st.blink<-.11)st.blink=1.6+R()*3.4;
- S.lid.t=slp||st.petT>0||(st.grin>0&&S.joy.x>.5)||(act==='sneeze'&&st.actT<.65&&st.actT>.2)?0:act==='tilt'?Math.max(m.lid,.8):st.yawn>0?.1:st.blink<0?0:st.hover||st.puzz>0?1:m.lid;
+ S.lid.t=slp||st.petT>0||(st.grin>0&&S.joy.x>.5)||(act==='sneeze'&&st.actT<.65&&st.actT>.2)?0:act==='tilt'||act==='glare'?Math.max(m.lid,.8):st.yawn>0?.1:st.blink<0?0:st.hover||st.puzz>0?1:m.lid;
  S.brow.t=m.brow+(st.puzz>0?-.3:0);S.smile.t=st.petT>0?1:m.smile;S.red.t=m.red;S.joy.t=st.petT>0?1:m.joy;
  S.open.t=st.yawn>0?Math.min(1,st.yawn*1.6):eat?.34+Math.sin(st.t*15)*.34:st.chew?.22+Math.sin(st.t*11)*.2:st.textT>.5&&!slp?.35+Math.sin(st.t*15)*.2:st.charge*.1;
  if(st.play?.open!==undefined)S.open.t=st.play.open;
  st.squint=0;S.sw.d=2*(st.carry?z||.13:.6)*Math.sqrt(S.sw.k);
  if(st.carry){const e=st.cs;
-  if(e==='fear'&&st.mood==='happy'){S.lid.t=1;S.open.t=.8+Math.sin(st.t*26)*.2;S.ear.t=.7;S.brow.t=-.2;S.smile.t=1}
-  else if(e==='fear'){st.squint=1;S.open.t=.8+Math.sin(st.t*26)*.2;S.ear.t=.7;S.brow.t=-.5;S.smile.t=-1}
-  else if(e==='high'){S.lid.t=1;S.brow.t=-.15;S.smile.t=.8;S.open.t=.4;S.ear.t=.4}
+  if(e==='fear'){st.squint=1;S.open.t=.8+Math.sin(st.t*26)*.2;S.ear.t=.7;S.brow.t=-.5;S.smile.t=-1}
+  else if(e==='high'){S.lid.t=1;S.brow.t=-.5;S.smile.t=-.8;S.wet.t=.5;S.ear.t=.6}
   else if(e==='comfy'){S.lid.t=0;S.joy.t=S.smile.t=1;S.tail.t=Math.sin(st.t*22)*.8;S.ear.t=-.3+Math.sin(st.t*4.2)*.15}
-  else if(e==='bored'){S.brow.t=.1;S.lid.t=.8;S.smile.t=0;S.puff.t=.4}
+  else if(e==='bored'){S.brow.t=.45;S.lid.t=.7;S.smile.t=-.9;S.puff.t=.6}
   else if(e==='limp'){S.lid.t=0;S.joy.t=0;S.ear.t=.95}
   else if(e==='look'){S.lid.t=1;S.brow.t=-.3;S.open.t=.35}}
  if(st.toss&&Math.abs(st.toss.vy)+Math.abs(st.toss.vx)>700&&S.joy.x<.5)st.squint=1;
- if(dg){st.dgT+=dt;st.dgS-=dt;S.lid.t=Math.min(S.lid.t,.85);S.brow.t=.2;S.puff.t=.55;S.smile.t=.6;S.paw.t=st.swap?.8:0;if(st.sp>900)st.squint=1;
+ if(dg){st.dgT+=dt;st.dgS-=dt;S.lid.t=Math.min(S.lid.t,.62);S.brow.t=.5;S.puff.t=.55;S.smile.t=-.4;S.paw.t=st.swap?.8:0;if(st.sp>900)st.squint=1;
   if(st.dgT>.35&&st.dgS<0){st.dgS=1.5+R();say('Dô ta!',.9)}
   if(R()<dt*3.2)spawn(1,()=>({k:'drop',x:crown.x+(R()-.5)*30*s,y:crown.y+6*s,vx:-Math.sign(S.dir.x)*(30+R()*50),vy:-60,g:300,life:.7,s:2.8*s}));
   if(!st.swap&&v>90&&R()<dt*16)puff(1,foot.x-Math.sign(S.dir.x)*12*s,foot.y,-Math.sign(S.dir.x))}
@@ -548,8 +546,8 @@ function brain(dt){
  st.cd-=dt;
  if(st.cd<0){
   if(slp){spawn(1,()=>({k:'z',x:crown.x,y:crown.y,vx:14,vy:-26,life:2.2,s:13}));st.cd=1.1}
-  else if(w.angry>.6){for(const q of[-1,1])puff(2,crown.x+q*8*s,crown.y+6*s,q*.7);if(st.idle>1&&R()<.4)S.sq.v+=5;st.cd=1.2}
-  else if(w.tired>.6){spawn(1,()=>({k:'z',x:crown.x,y:crown.y,vx:14,vy:-26,life:1.6,s:10}));st.cd=3.5}
+  else if(w.angry>.6){for(const q of[-1,1])puff(2,crown.x+q*8*s,crown.y+6*s,q*.7);if(st.idle>1&&R()<.4)S.sq.v+=5;st.cd=.5}
+  else if(w.tired>.6){spawn(1,()=>({k:'drop',x:eyeP.x,y:eyeP.y,vx:-8*Math.sign(S.dir.x),vy:-6,g:150,life:.8,s:3.6*s}));st.cd=act==='sob'?.35:2.2}
   else st.cd=.6}
  if(st.dizzy>0&&R()<dt*9)spawn(1,()=>{const a=st.t*7;return{k:'star',x:crown.x+Math.cos(a)*26*s,y:crown.y+Math.sin(a)*8*s,vy:-10,life:.6,s:6,r:a,vr:4,c:'#fff3d6'}});
  const n=Math.max(1,Math.ceil(dt*240)),h=dt/n;for(let i=0;i<n;i++)for(const q of all)q.step(h);
@@ -789,7 +787,7 @@ function goat(){
  headT();
  nose=at(15,-2);crown=at(11,look.top);eyeP=at(3,-3);
  const m=c.getTransform(),dt=m.a*m.d-m.b*m.c,tg=st.home&&st.play?st.play:st,qx=(tg.x-OX)*D-m.e,qy=(tg.y-OY)*D-m.f;let lx=(m.d*qx-m.c*qy)/dt-14,ly=(m.a*qy-m.b*qx)/dt+9;const ln=Math.hypot(lx,ly)||1,am=Math.min(1,ln/40);
- if(st.act==='tilt'||st.act==='wave'){S.lx.t=-.5;S.ly.t=0}else if(st.carry&&st.cs==='high'){S.lx.t=.2;S.ly.t=1}else{S.lx.t=st.swap?.4:lx/ln*am;S.ly.t=st.swap?0:ly/ln*am}
+ if(st.act==='tilt'||st.act==='wave'||st.act==='sob'){S.lx.t=-.5;S.ly.t=st.act==='sob'?-.5:0}else if(st.carry&&st.cs==='high'){S.lx.t=.2;S.ly.t=1}else{S.lx.t=st.swap?.4:lx/ln*am;S.ly.t=st.swap?0:ly/ln*am}
  const rd=clamp(S.red.x,0,1),ill=clamp(w.sick,0,1),fc=tint(rd,ill);
  look.behind();
  const pf=Math.max(0,S.puff.x),ch=blob(-1.5,-3,5+pf*6.4,5+pf*3.8),c2=blob(23.5,-3,5+pf*6.4,5+pf*3.8);
