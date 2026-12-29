@@ -426,11 +426,11 @@ function brain(dt){
  for(const k of['petT','dizzy','puzz','yawn','textT','grin','actT'])st[k]=Math.max(0,st[k]-dt);
  if(st.down&&!st.drag&&st.on&&!st.play?.fly&&st.play?.duck===undefined){st.hold+=dt;if(st.hold>.2&&!st.charge){st.hk=st.mood;st.hs=0;st.play=null;st.roam=st.home?S.x.x-area().l-st.hx:0}if(st.hold>.2)st.charge=Math.min(1,(st.hold-.2)/1.1)}
  st.temper=Math.max(0,st.temper-dt*5);
- st.ill=clamp(st.ill+dt*(st.sleep?-6:st.mood==='sick'?-.8:st.mood==='tired'?2.8:-.6),0,100);
- st.energy=clamp(st.energy+(st.home?dt*(st.sleep?5:-(.15+(st.play?.9:0)+S.run.x*.6)):st.idle>2?dt*(st.sleep?14:4):-dt*Math.min(st.sp/500,2.2)),0,100);
+ st.ill=clamp(st.ill+dt*(st.sleep?-6:st.mood==='sick'?-1.6:st.mood==='tired'?1.3:-.6),0,100);
+ st.energy=clamp(st.energy+(st.home?dt*(st.sleep?5:-(.06+(st.play?.35:0)+S.run.x*.2)):st.idle>2?dt*(st.sleep?14:4):-dt*Math.min(st.sp/500,2.2)),0,100);
  if(st.pickd==='auto'){let m=st.mood;
   if(st.temper>62)m='angry';else if(st.ill>60||(m==='sick'&&st.ill>15))m='sick';else if(m==='angry'&&st.temper>22)m='angry';
-  else if(st.energy<22)m='tired';else if(!(m==='tired'&&st.energy<55))m='happy';go(m)}
+  else if(st.energy<15)m='tired';else if(!(m==='tired'&&st.energy<40))m='happy';go(m)}
  if(st.play)st.chew=false;else if(st.idle>6&&!st.sleep)st.chew=!st.home;
  const nap=st.home&&st.pickd==='auto',tuck=st.home&&!st.carry&&!st.toss&&(nap?st.energy<10:st.idle>45);
  if(tuck&&st.stay<=0)st.out=0;
